@@ -1,0 +1,13 @@
+# Enable the rewrite engine
+RewriteEngine On
+
+# Redirect root traffic to the /api endpoint
+RewriteRule ^$ api/ [L]
+
+# For any request that isn't a real file or folder, route it to api/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ api/index.php [QSA,L]
+
+# Prevent directory listing to avoid 403 errors if an index is missing
+Options -Indexes
